@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<script>try{document.documentElement.dataset.theme=["dusk","mist","light"].includes(localStorage.getItem("th"))?localStorage.getItem("th"):"dark"}catch(e){}</script><title>Fulfillment 353 — приёмка, ячейка, упаковка, отгрузка в Zammler</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;800&display=swap">
+<style>
+:root{--bg:#04061a;--bg2:#080b2b;--ink:#f3ecdc;--acc:#ffc93c;--at:#ffc93c;--card:#0e1240;--line:#262d65;--mut:#9ea3c7;--inp:#12175a;--inpl:#3a4290;--bar:#000;--barc:#8f95bd;--vig:rgba(0,0,0,.8);--tsh:#000;--hint:#cfd3f5;--glass:rgba(255,255,255,.05);--glassb:rgba(255,255,255,.12);--dash:rgba(255,255,255,.2);--inpt:#fff;--pvbg:#0b0f33;box-sizing:border-box;color-scheme:dark}
+:root[data-theme="light"]{--bg:#e9e5dc;--bg2:#dfdace;--ink:#1a1f3d;--at:#8a5600;--card:#f3f0e9;--line:#cfc8b6;--mut:#5a5f80;--inp:#f6f3ec;--inpl:#bfb7a0;--bar:#dcd7ca;--barc:#555a7a;--vig:rgba(110,98,70,.38);--tsh:#e9e5dc;--hint:#555a7a;--glass:rgba(26,31,61,.05);--glassb:rgba(26,31,61,.15);--dash:rgba(26,31,61,.15);--inpt:#1a1f3d;--pvbg:#e1dccf;color-scheme:light}
+.tgl{background:transparent;border:1px solid var(--at);color:var(--at);border-radius:8px;padding:7px 10px;font:800 11px Manrope,sans-serif;letter-spacing:.1em;cursor:pointer}
+:root[data-theme="dusk"]{--bg:#1c2547;--bg2:#222c55;--card:#27325f;--line:#3a4784;--mut:#aab2d6;--inp:#2d3a6e;--inpl:#4a5aa0;--bar:#141b38;--barc:#a3abd2;--vig:rgba(10,14,40,.5);--tsh:#10163a;--hint:#d7dcf5;--glass:rgba(255,255,255,.07);--glassb:rgba(255,255,255,.16);--pvbg:#1a2248}
+:root[data-theme="mist"]{--bg:#e4e9f2;--bg2:#d9e0ed;--ink:#1a1f3d;--at:#8a5600;--card:#f1f4fa;--line:#c3ccdf;--mut:#5a6285;--inp:#f4f6fb;--inpl:#b3bdd6;--bar:#d6ddec;--barc:#555d80;--vig:rgba(80,95,140,.3);--tsh:#e4e9f2;--hint:#555d80;--glass:rgba(26,31,61,.05);--glassb:rgba(26,31,61,.15);--dash:rgba(26,31,61,.15);--inpt:#1a1f3d;--pvbg:#d9e0ee;color-scheme:light}
+:root[data-theme="light"] .fn.ok,:root[data-theme="mist"] .fn.ok{color:#1a7f3c}:root[data-theme="light"] .fn.bad,:root[data-theme="mist"] .fn.bad{color:#b3261e}
+#kpv{cursor:grab;touch-action:pan-y;user-select:none;-webkit-user-select:none}#kpv:active{cursor:grabbing}.vw{display:flex;gap:6px;justify-content:center;margin:8px 0 4px}.vw button{border:1.5px solid var(--inpl);background:var(--inp);color:var(--ink);border-radius:99px;padding:6px 14px;font:700 12px Manrope,sans-serif;cursor:pointer}.vw button.on{background:var(--acc);color:#10153a;border-color:var(--acc)}
+.sw{display:flex;gap:7px;align-items:center}.sw button{width:20px;height:20px;border-radius:50%;border:2px solid var(--barc);background:var(--c);cursor:pointer;padding:0}.sw button.on{border-color:var(--bar);box-shadow:0 0 0 2px var(--at)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#04061a}}
+:root[data-theme="dark"]{--bg:#04061a}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Manrope,system-ui,-apple-system,"Segoe UI",sans-serif}
+#j{height:700vh;position:relative}
+.stick{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;background:var(--bg)}
+canvas{position:absolute;inset:0;width:100%;height:100%}
+.vig{position:absolute;inset:0;background:radial-gradient(ellipse at 60% 55%,transparent 40%,var(--vig) 100%);pointer-events:none}
+.grain{position:absolute;inset:-50%;opacity:.13;mix-blend-mode:overlay;pointer-events:none;animation:gr .5s steps(5) infinite}
+@keyframes gr{0%{transform:translate(0,0)}25%{transform:translate(-6%,4%)}50%{transform:translate(5%,-7%)}75%{transform:translate(-4%,-3%)}100%{transform:translate(0,0)}}
+.bar{position:absolute;left:0;right:0;height:9vh;background:var(--bar);z-index:5;display:flex;align-items:center;justify-content:space-between;padding:0 5vw;font-size:11px;letter-spacing:.28em;text-transform:uppercase;color:var(--barc)}
+.bar.t{position:fixed;top:0;z-index:50;padding-top:env(safe-area-inset-top,0px)}.nl{display:flex;gap:18px;align-items:center}.nl a{letter-spacing:.2em}.nl .cabb{border:1px solid var(--acc);padding:7px 12px;border-radius:8px}@media(max-width:760px){.nl .h{display:none}.nl{gap:10px}.nl a{letter-spacing:.08em}}.bar.b{bottom:0;padding-bottom:env(safe-area-inset-bottom,0px)}
+.logo{font-weight:800;font-size:20px;letter-spacing:.04em;color:var(--ink)}.logo i{font-style:normal;background:var(--acc);color:#10153a;padding:2px 8px;border-radius:6px;margin-right:8px}
+.bar a{color:var(--at);text-decoration:none;font-weight:800}
+.prog{position:absolute;left:0;top:9vh;height:2px;background:var(--acc);width:0;z-index:6}
+.tx{position:absolute;left:6vw;top:17vh;width:min(34vw,500px);z-index:4;opacity:0;transform:translateY(18px);transition:opacity .7s,transform .7s;pointer-events:none}
+.tx.on{opacity:1;transform:none;pointer-events:auto}
+@media(max-width:760px){.tx{width:88vw;top:12vh}.tx h2.big{font-size:14vw}}
+.cap{font-size:11px;letter-spacing:.35em;color:var(--at);font-weight:800;text-transform:uppercase}
+.tx h2{font-weight:300;font-size:clamp(28px,4.6vw,58px);line-height:1.05;letter-spacing:-.02em;margin:12px 0;text-shadow:0 4px 40px var(--tsh)}
+.tx h2 b{font-weight:800}
+.tx h2.big{font-size:clamp(40px,5.8vw,84px);line-height:.95;letter-spacing:-.05em}
+.tx p{margin:0 0 16px;opacity:.82;font-size:clamp(14px,1.6vw,18px)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px}
+.chip{border:1px solid rgba(255,201,60,.5);background:rgba(255,201,60,.1);color:var(--at);padding:6px 12px;border-radius:99px;font-size:13px;font-weight:800}
+.btn{display:inline-block;background:var(--acc);color:#10153a;font-weight:800;padding:14px 26px;border-radius:12px;text-decoration:none}
+.hint{position:absolute;left:0;right:0;bottom:12vh;text-align:center;font-size:11px;letter-spacing:.4em;color:var(--hint);z-index:4;animation:hb 1.4s infinite alternate;transition:opacity .5s}
+@keyframes hb{to{transform:translateY(8px);opacity:.5}}
+.end{padding:70px 22px;text-align:center;background:var(--bar);color:var(--barc);font-size:14px}
+
+.sec{padding:100px 0;background:var(--bg);position:relative}.sec.alt{background:var(--bg2)}.w2{max-width:1080px;margin:0 auto;padding:0 22px}
+.sec h2{font-weight:800;font-size:clamp(30px,5vw,52px);letter-spacing:-.03em;line-height:1.05;margin:12px 0}.sec .lead{color:var(--mut);max-width:620px;font-size:17px}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:28px 0 16px}.tab{padding:11px 20px;border-radius:99px;border:1.5px solid var(--line);background:transparent;color:var(--ink);font:700 14px Manrope,sans-serif;cursor:pointer}.tab.on{background:var(--acc);color:#10153a;border-color:var(--at)}
+.tp{background:var(--card);border:1.5px solid var(--line);border-radius:24px;padding:8px 28px;max-width:720px}.row{display:flex;justify-content:space-between;gap:16px;padding:15px 0;border-bottom:1px solid var(--line);font-size:17px}.row b{white-space:nowrap;color:var(--at)}.tn{color:var(--mut);font-size:14px;padding:12px 0}
+.calc{background:var(--card);border:1.5px solid var(--line);border-radius:28px;padding:clamp(22px,4vw,46px);display:grid;grid-template-columns:1.1fr 1fr;gap:36px}@media(max-width:820px){.calc{grid-template-columns:1fr}}
+.fld{margin:16px 0}.fld label{display:flex;justify-content:space-between;font-size:14px;font-weight:700;margin-bottom:6px}.fld label span{color:var(--at)}input[type=range]{width:100%;accent-color:#ffc93c}
+.calc select,.calc input[type=number]{width:100%;padding:13px;border-radius:12px;border:1.5px solid var(--inpl);background:var(--inp);color:var(--inpt);font:600 16px Manrope,sans-serif}
+.out{background:var(--glass);border:1px solid var(--glassb);border-radius:22px;padding:24px;align-self:start}.r{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px dashed var(--dash);font-size:15px}
+.tot small{opacity:.7}.tot div{font-size:clamp(40px,7vw,60px);font-weight:800;color:var(--at);line-height:1.1;letter-spacing:-.03em}
+.dim{display:grid;grid-template-columns:1fr 96px;gap:14px;align-items:center}
+.seg{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;background:var(--inp);border:1.5px solid var(--inpl);border-radius:14px;padding:4px}
+.seg button{border:0;background:transparent;color:var(--ink);font:700 13px Manrope,sans-serif;padding:11px 6px;border-radius:10px;cursor:pointer}
+.seg button.on{background:var(--acc);color:#10153a}
+.bags{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:10px}
+.bags[hidden]{display:none}
+.bg{border:1.5px solid var(--inpl);background:var(--inp);color:var(--ink);border-radius:12px;padding:10px 6px;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:2px;font:800 15px Manrope,sans-serif}
+.bg span{font-size:12px;color:var(--mut);font-weight:600}.bg.on{border-color:var(--at);background:rgba(255,201,60,.12)}.bg.on span{color:var(--at)}.bg.no{opacity:.45}
+.fn{color:var(--mut);font-size:13px;margin-top:8px;min-height:20px}.fn.ok{color:#8fe3a8}.fn.bad{color:#ffb4a8}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.pv{background:var(--pvbg);border:1px solid var(--glassb);border-radius:16px;padding:10px 10px 12px;margin-bottom:16px;text-align:center}.pv svg{color:var(--at);width:100%;height:auto;max-height:230px;display:block}.pv small{display:block;color:var(--mut);font-size:13px;margin-top:4px}
+.lg{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;margin-top:30px}.lc{background:var(--card);border:1.5px solid var(--line);border-radius:24px;padding:26px}.lc h3{margin:6px 0;font-size:24px}.lc p{margin:0 0 16px;color:var(--mut)}
+.lc .cap{display:block}.lbtn{display:inline-block;margin:0 8px 8px 0;padding:11px 18px;border-radius:12px;background:var(--acc);color:#10153a;font-weight:800;text-decoration:none;font-size:14px}.lbtn.o{background:transparent;color:var(--ink);border:1.5px solid var(--inpl)}
+</style>
+</head>
+<body>
+<div id="j"><div class="stick">
+<canvas id="c"></canvas><div class="vig"></div><div class="grain" id="gr"></div>
+<div class="bar t"><a class="logo" href="#j" style="text-decoration:none"><i>F</i>353</a><span class="nl"><a class="h" href="#tarify">Тарифы</a><a class="h" href="#calc">Калькулятор</a><a class="h" href="#loc">Адреса</a><a class="cabb" data-link="cabinet" href="#">Личный кабинет</a><button type="button" class="tgl" id="lng">ҚАЗ</button><span class="sw" id="thm" role="group" aria-label="Тема"><button type="button" data-t="dark" style="--c:#0b0f33" title="Тёмная / Қараңғы" aria-label="Тёмная"></button><button type="button" data-t="dusk" style="--c:#3b4a86" title="Сумерки / Ымырт" aria-label="Сумерки"></button><button type="button" data-t="mist" style="--c:#c9d3e6" title="Туман / Тұман" aria-label="Туман"></button><button type="button" data-t="light" style="--c:#d9d1bd" title="Песок / Құм" aria-label="Песок"></button></span><a class="h" href="https://wa.me/77080000353">WhatsApp</a></span></div>
+<div class="bar b"><span id="stg">Склад · Алматы · Астана</span><span id="tc">00:00</span></div>
+<div class="prog" id="pg"></div>
+<div class="hint" id="hn">ЛИСТАЙТЕ ВНИЗ</div>
+</div></div>
+<section class="sec" id="tarify"><div class="w2"><span class="cap">Тарифы</span><h2>Платите только по факту</h2><p class="lead">Цены в тенге. Склады в Алматы и Астане — тарифы едины. Стоимость 1 товара = маркировка + упаковка + отгрузка в Zammler.</p><div class="tabs" id="tabs"></div><div class="tp" id="tp"></div></div></section>
+<section class="sec alt" id="calc"><div class="w2"><span class="cap">Калькулятор</span><h2>Посчитайте за 10 секунд</h2><div class="calc" style="margin-top:28px">
+<div>
+<div class="fld"><label for="knl">Длина, см</label><div class="dim"><input id="kl" type="range" min="1" max="150" value="25" aria-label="Длина, ползунок"><input id="knl" type="number" min="1" max="300" value="25" inputmode="numeric"></div></div>
+<div class="fld"><label for="knw">Ширина, см</label><div class="dim"><input id="kw" type="range" min="1" max="100" value="15" aria-label="Ширина, ползунок"><input id="knw" type="number" min="1" max="300" value="15" inputmode="numeric"></div></div>
+<div class="fld"><label for="knh">Высота, см</label><div class="dim"><input id="kh" type="range" min="1" max="100" value="10" aria-label="Высота, ползунок"><input id="knh" type="number" min="1" max="300" value="10" inputmode="numeric"></div></div>
+<div class="fld"><label>Упаковка</label>
+<div class="seg" id="kmode"><button type="button" data-m="bag" class="on">Курьерский пакет</button><button type="button" data-m="bubble">Пупырка</button><button type="button" data-m="stretch">Стрейч</button></div>
+<div class="bags" id="kbags"></div><div class="fn" id="kfn"></div><input type="hidden" id="kp" value="30x42"></div>
+<div class="two"><div class="fld"><label for="kq">Количество, шт</label><input id="kq" type="number" min="1" value="100"></div>
+<div class="fld"><label for="kd">Дней хранения</label><input id="kd" type="number" min="0" value="30"></div></div></div>
+<div class="out"><div class="pv"><div id="kpv"></div><div class="vw" id="kvw"><button type="button" data-v="top">Сверху</button><button type="button" data-v="side">Сбоку</button><button type="button" data-v="iso" class="on">3D</button></div><small id="kpc"></small><small>Потяните, чтобы повернуть</small></div><div id="kres"></div><div class="tot" style="margin-top:14px"><small>Итого за единицу (без выгрузки и хранения)</small><div id="kt1"></div><small id="kt2"></small></div></div>
+</div></div></section>
+<section class="sec" id="loc"><div class="w2"><span class="cap">Где мы</span><h2>Два склада и личный кабинет</h2><div class="lg">
+<div class="lc"><span class="cap">Склад 1</span><h3>Алматы</h3><p>Ул. Мустай Карима 1а<br>Экспресс и самовывоз 10:00–18:00, без выходных</p><a class="lbtn" data-map="Алматы, ул. Мустай Карима 1а" target="_blank" rel="noopener" href="#">Открыть на карте</a></div>
+<div class="lc"><span class="cap">Склад 2</span><h3>Астана</h3><p>Ул. Акжол 48/1<br>Экспресс и самовывоз 10:00–18:00, без выходных</p><a class="lbtn" data-map="Астана, ул. Акжол 48/1" target="_blank" rel="noopener" href="#">Открыть на карте</a></div>
+<div class="lc"><span class="cap">Кабинет 24/7</span><h3>Личный кабинет</h3><p>Статус каждого этапа, остатки и заказы — в кабинете и в приложении.</p><a class="lbtn" data-link="cabinet" href="#">Личный кабинет</a><a class="lbtn o" data-link="ios" href="#">App Store</a><a class="lbtn o" data-link="android" href="#">Google Play</a></div>
+</div><p style="margin-top:28px"><a class="lbtn" href="https://wa.me/77080000353">WhatsApp +7 708 000 03 53</a></p></div></section>
+<div class="end">Fulfillment 353 · Алматы и Астана · +7 708 000 03 53</div>
+
+<script>
+let LG="ru";try{LG=localStorage.getItem("lg")==="kk"?"kk":"ru"}catch(e){}
+const _=(a,b)=>LG==="kk"?b:a;
+const $=id=>document.getElementById(id),cl=(v,a,b)=>Math.max(a,Math.min(b,v)),lp=(a,b,t)=>a+(b-a)*t;
+const ST=[
+["Fulfillment 353","Алматы · Астана","Fulfillment <b>353</b>","Принимаем, храним, упаковываем и отгружаем в Zammler. Листайте: покажем, как это работает.",[]],
+["01 · Приёмка","Приёмка","Груз едет <b>от карго в Алматы</b>","Доставка от склада карго в Алматы до склада фулфилмента — бесплатно. Затем разгрузка, приёмка по количеству и качеству, проверка на брак.",["Карго Алматы → ФФ: 0 ₸","Коробка 179 ₸","Мешок 349 ₸","Ящик 449 ₸","Палет 1 499 ₸"]],
+["02 · Маркировка","Маркировка","Каждой штуке <b>свой штрихкод</b>","Печатаем и клеим этикетки по правилам Kaspi. Накладная при поступлении включена.",["Маркировка 39 ₸"]],
+["03 · Ячейка хранения","Хранение","У товара <b>свой адрес</b>","Адресное хранение, остатки в реальном времени. Статусы в приложении 24/7.",["399 ₸ за 1 м³ в день"]],
+["04 · Сборка и упаковка","Упаковка","Заказ упакован <b>за минуты</b>","Упаковываем в курьерский пакет, пупырчатую или стрейч-плёнку, клеим накладную Kaspi и передаём в Zammler.",["Курьерский пакет от 59 ₸","Плёнка 7 ₸ за см","Накладная Kaspi"]],
+["05 · Отгрузка в Zammler","Отгрузка","Курьер забрал, <b>товар едет к клиенту</b>","Экспресс и самовывоз 10:00–18:00 без выходных. Склады в Алматы и Астане.",["Отгрузка от 59 ₸"]]];
+
+const STK=[
+["Fulfillment 353","Алматы · Астана","Fulfillment <b>353</b>","Қабылдаймыз, сақтаймыз, орап, Zammler-ге жөнелтеміз. Төмен жылжытыңыз: қалай жұмыс істейтінін көрсетеміз.",[]],
+["01 · Қабылдау","Қабылдау","Жүк <b>Алматыдағы каргодан</b> келеді","Алматыдағы карго қоймасынан фулфилмент қоймасына дейін жеткізу — тегін. Одан соң түсіру, саны мен сапасы бойынша қабылдау, ақауын тексеру.",["Карго Алматы → ФФ: 0 ₸","Қорап 179 ₸","Қап 349 ₸","Жәшік 449 ₸","Паллет 1 499 ₸"]],
+["02 · Таңбалау","Таңбалау","Әр дана <b>өз штрихкодымен</b>","Kaspi ережелері бойынша жапсырма басып, жабыстырамыз. Түсу кезіндегі жүкқұжат қосылған.",["Таңбалау 39 ₸"]],
+["03 · Сақтау ұяшығы","Сақтау","Тауардың <b>өз мекенжайы</b> бар","Мекенжайлық сақтау, қалдықтар нақты уақытта. Мәртебелер қолданбада 24/7.",["1 м³ үшін күніне 399 ₸"]],
+["04 · Жинау және орау","Орау","Тапсырыс <b>бірнеше минутта</b> оралады","Курьерлік пакетке, көпіршікті немесе стрейч-пленкаға орап, Kaspi жүкқұжатын жапсырып, Zammler-ге береміз.",["Курьерлік пакет 59 ₸-ден","Пленка: см үшін 7 ₸","Kaspi жүкқұжаты"]],
+["05 · Zammler-ге жөнелту","Жөнелту","Курьер алды, <b>тауар клиентке барады</b>","Экспресс және өзі алып кету 10:00–18:00, демалыссыз. Қоймалар Алматы мен Астанада.",["Жөнелту 59 ₸-ден"]]];
+const KT={"ПРИЁМКА":"ҚАБЫЛДАУ","МАРКИРОВКА":"ТАҢБАЛАУ","ЯЧЕЙКА ХРАНЕНИЯ":"САҚТАУ ҰЯШЫҒЫ","ОТГРУЗКА В ZAMMLER":"ZAMMLER-ГЕ ЖӨНЕЛТУ","В КУРЬЕРСКИЙ ПАКЕТ":"КУРЬЕРЛІК ПАКЕТКЕ","В ПУПЫРЧАТУЮ ПЛЁНКУ":"КӨПІРШІКТІ ПЛЁНКАҒА","В СТРЕЙЧ-ПЛЁНКУ":"СТРЕЙЧ-ПЛЁНКАҒА","ТОВАР НА УПАКОВКУ":"ТАУАР ОРАУҒА","КЛЕИМ НАКЛАДНУЮ KASPI":"KASPI ЖҮКҚҰЖАТЫН ЖАБЫСТЫРАМЫЗ","ОТПРАВЛЯЕМ В ZAMMLER":"ZAMMLER-ГЕ ЖІБЕРЕМІЗ","СЛЕДУЮЩИЙ ТОВАР":"КЕЛЕСІ ТАУАР"};
+const L=t=>LG==="kk"&&KT[t]||t;
+const KKM={"Тарифы":"Тарифтер","Калькулятор":"Калькулятор","Адреса":"Мекенжайлар","Личный кабинет":"Жеке кабинет","ЛИСТАЙТЕ ВНИЗ":"ТӨМЕН ЖЫЛЖЫТЫҢЫЗ","Платите только по факту":"Тек іс жүзінде төлейсіз","Цены в тенге. Склады в Алматы и Астане — тарифы едины. Стоимость 1 товара = маркировка + упаковка + отгрузка в Zammler.":"Бағалар теңгемен. Алматы мен Астана қоймаларында тарифтер бірдей. 1 тауардың құны = таңбалау + орау + Zammler-ге жөнелту.","Посчитайте за 10 секунд":"10 секундта есептеңіз","Длина, см":"Ұзындығы, см","Ширина, см":"Ені, см","Высота, см":"Биіктігі, см","Упаковка":"Орау","Курьерский пакет":"Курьерлік пакет","Пупырка":"Көпіршікті","Стрейч":"Стрейч","Количество, шт":"Саны, дана","Дней хранения":"Сақтау күндері","Итого за единицу (без выгрузки и хранения)":"Бір данаға жиыны (түсірусіз және сақтаусыз)","Где мы":"Біз қайдамыз","Два склада и личный кабинет":"Екі қойма және жеке кабинет","Склад 1":"1-қойма","Склад 2":"2-қойма","Алматы":"Алматы","Астана":"Астана","Ул. Мустай Карима 1а":"Мұстай Кәрім к-сі, 1а","Ул. Акжол 48/1":"Ақжол к-сі, 48/1","Экспресс и самовывоз 10:00–18:00, без выходных":"Экспресс және өзі алып кету 10:00–18:00, демалыссыз","Открыть на карте":"Картадан ашу","Сверху":"Үстінен","Сбоку":"Жағынан","Потяните, чтобы повернуть":"Бұру үшін сүйреңіз","Статус каждого этапа, остатки и заказы — в кабинете и в приложении.":"Әр кезеңнің мәртебесі, қалдықтар мен тапсырыстар — кабинетте және қолданбада.","Fulfillment 353 · Алматы и Астана · +7 708 000 03 53":"Fulfillment 353 · Алматы және Астана · +7 708 000 03 53"};
+const orig=new Map(),PAL={dark:["#04061a","#10164a","#0b0f33","rgba(120,140,255,.25)","rgba(130,150,255,.07)"],dusk:["#2a3566","#3d4c8a","#2a3563","rgba(150,170,255,.3)","rgba(160,180,255,.1)"],mist:["#e1e7f1","#c9d3e6","#cdd6e8","rgba(60,80,130,.28)","rgba(50,70,120,.12)"],light:["#e6e1d5","#d3ccb8","#d6cfbb","rgba(120,90,30,.28)","rgba(90,70,20,.12)"]};
+function applyStatic(){const w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT,{acceptNode:n=>n.parentElement.closest("script,style,.tx,#tp,#tabs,#kres,#kpv,#kbags,#kfn,#kt1,#kt2,#kpc,#stg,#tc")?2:1});let n;while(n=w.nextNode()){if(!orig.has(n))orig.set(n,n.nodeValue);const o=orig.get(n),k=o.trim();if(!k)continue;const v=LG==="kk"&&KKM[k]?KKM[k]:k;n.nodeValue=o.replace(k,()=>v)}}
+const stick=document.querySelector(".stick");
+let tx=[];
+function buildTx(){tx.forEach(e=>e.remove());tx=(LG==="kk"?STK:ST).map((s,i)=>{const d=document.createElement("div");d.className="tx";d.innerHTML=`<div class="cap">${s[0]}</div><h2${i?"":' class="big"'}>${s[2]}</h2><p>${s[3]}</p>${s[4].length?`<div class="chips">${s[4].map(c=>`<span class="chip">${c}</span>`).join("")}</div>`:""}${i==5?`<a class="btn" href="https://wa.me/77080000353">${_("Написать в WhatsApp","WhatsApp-қа жазу")}</a>`:""}`;stick.appendChild(d);return d})}
+buildTx();
+const c=$("c"),x=c.getContext("2d");let W,H,D;
+function rs(){D=Math.min(devicePixelRatio||1,1.5);W=c.width=innerWidth*D;H=c.height=innerHeight*D}
+addEventListener("resize",rs);rs();
+(()=>{const n=document.createElement("canvas");n.width=n.height=160;const g=n.getContext("2d"),d=g.createImageData(160,160);for(let i=0;i<d.data.length;i+=4){d.data[i]=d.data[i+1]=d.data[i+2]=Math.random()*255;d.data[i+3]=255}g.putImageData(d,0,0);$("gr").style.backgroundImage=`url(${n.toDataURL()})`})();
+let wx=0,s=1,cx=0,cy=0,t=0;
+const pr=(a,b,z)=>[cx+((a-wx)-b)*.866*s,cy+((a-wx)+b)*.5*s-z*s];
+const sh=(c,f)=>`rgb(${c.map(v=>Math.min(255,v*f|0))})`;
+function poly(p,f,st){x.beginPath();p.forEach((q,i)=>i?x.lineTo(q[0],q[1]):x.moveTo(q[0],q[1]));x.closePath();x.fillStyle=f;x.fill();if(st){x.strokeStyle=st;x.lineWidth=1;x.stroke()}}
+function box(a,b,z,w,d,h,c){
+poly([pr(a,b,z+h),pr(a+w,b,z+h),pr(a+w,b+d,z+h),pr(a,b+d,z+h)],sh(c,1.18),"rgba(255,255,255,.07)");
+poly([pr(a,b+d,z),pr(a+w,b+d,z),pr(a+w,b+d,z+h),pr(a,b+d,z+h)],sh(c,.84),"rgba(0,0,0,.25)");
+poly([pr(a+w,b,z),pr(a+w,b+d,z),pr(a+w,b+d,z+h),pr(a+w,b,z+h)],sh(c,.58),"rgba(0,0,0,.25)")}
+function glow(a,b,z,r,col,al){const p=pr(a,b,z),g=x.createRadialGradient(p[0],p[1],0,p[0],p[1],r*s);g.addColorStop(0,`rgba(${col},${al})`);g.addColorStop(1,`rgba(${col},0)`);x.fillStyle=g;x.fillRect(p[0]-r*s,p[1]-r*s,r*2*s,r*2*s)}
+function tag(txt,a,b,z,al,ze=0){if(al<.02)return;txt=L(txt);const p=pr(a,b,z),q=pr(a,b,ze);x.globalAlpha=al;if(ze!==z){x.strokeStyle="rgba(255,201,60,.6)";x.beginPath();x.moveTo(p[0],p[1]);x.lineTo(q[0],q[1]);x.stroke()}x.font=`800 ${13*D}px Manrope,sans-serif`;const w=x.measureText(txt).width+22*D;x.fillStyle="#ffc93c";x.beginPath();x.roundRect(p[0]-w/2,p[1]-26*D,w,26*D,8*D);x.fill();x.fillStyle="#10153a";x.textAlign="center";x.fillText(txt,p[0],p[1]-8*D);x.globalAlpha=1}
+function wheel(a,b,z,r){const p=pr(a,b,z);x.save();x.transform(.866*s,.5*s,0,-s,p[0],p[1]);x.fillStyle="#05071a";x.beginPath();x.arc(0,0,r,0,7);x.fill();x.fillStyle="#9aa0cf";x.beginPath();x.arc(0,0,r*.45,0,7);x.fill();x.restore()}
+const CB=[201,151,90],NV=[38,44,100];
+const dust=Array.from({length:70},()=>({x:Math.random(),y:Math.random(),z:Math.random()}));
+const J=$("j");let sp=0;
+function frame(ts){
+t=ts/1000;const rect=J.getBoundingClientRect(),P=cl(-rect.top/(J.offsetHeight-innerHeight),0,1);sp+=(P-sp)*.07;const p=sp;
+wx=p*2500;const wide=innerWidth>760;s=Math.min(H/760,W/(wide?900:640));cx=W*(wide?.62:.5);cy=H*(wide?.56:.7);
+const ac=i=>cl(1-Math.abs(wx-500*i)/450,0,1);
+x.setTransform(1,0,0,1,0,0);
+let g=x.createLinearGradient(0,0,0,H);const PL=PAL[document.documentElement.dataset.theme]||PAL.dark;g.addColorStop(0,PL[0]);g.addColorStop(1,PL[1]);x.fillStyle=g;x.fillRect(0,0,W,H);
+// floor
+poly([pr(wx-1100,-420,0),pr(wx+1300,-420,0),pr(wx+1300,420,0),pr(wx-1100,420,0)],PL[2],PL[3]);
+x.strokeStyle=PL[4];x.lineWidth=1;
+for(let a=Math.floor((wx-1000)/100)*100;a<wx+1300;a+=100){const A=pr(a,-420,0),B=pr(a,420,0);x.beginPath();x.moveTo(A[0],A[1]);x.lineTo(B[0],B[1]);x.stroke()}
+for(let b=-400;b<=400;b+=100){const A=pr(wx-1100,b,0),B=pr(wx+1300,b,0);x.beginPath();x.moveTo(A[0],A[1]);x.lineTo(B[0],B[1]);x.stroke()}
+x.strokeStyle="rgba(255,201,60,.45)";x.lineWidth=3*D;x.setLineDash([30*s,24*s]);{const A=pr(wx-1100,250,0),B=pr(wx+1300,250,0);x.beginPath();x.moveTo(A[0],A[1]);x.lineTo(B[0],B[1]);x.stroke()}x.setLineDash([]);
+x.globalCompositeOperation="lighter";
+for(let i=1;i<=5;i++){const X=500*i,k=ac(i),pp=pr(X,0,0);x.save();x.translate(pp[0],pp[1]);x.scale(1,.5);const gg=x.createRadialGradient(0,0,0,0,0,330*s);gg.addColorStop(0,`rgba(255,225,160,${.1+.3*k})`);gg.addColorStop(1,"rgba(255,225,160,0)");x.fillStyle=gg;x.beginPath();x.arc(0,0,330*s,0,7);x.fill();x.restore();
+const T1=pr(X-25,0,430),B1=pr(X-200,0,0),sg=x.createLinearGradient(0,T1[1],0,B1[1]);sg.addColorStop(0,"rgba(255,230,170,0)");sg.addColorStop(1,`rgba(255,230,170,${.05+.12*k})`);x.fillStyle=sg;x.beginPath();x.moveTo(T1[0],T1[1]);x.lineTo(pr(X+25,0,430)[0],T1[1]);x.lineTo(pr(X+200,0,0)[0],B1[1]);x.lineTo(B1[0],B1[1]);x.fill()}
+x.globalCompositeOperation="source-over";
+// S1 приёмка
+{const X=500;box(X-60,-60,0,120,120,14,[150,108,58]);
+for(let i=0;i<2;i++)for(let j=0;j<2;j++)box(X-55+i*54,-55+j*54,14,50,50,46,CB);box(X-55,-55,60,50,50,46,[214,164,100]);box(X+0,-55,60,50,50,46,CB);
+box(X+110,-85,0,12,12,125,NV);box(X+110,73,0,12,12,125,NV);box(X+110,-85,125,12,170,12,NV);
+const z=15+(Math.sin(t*2)*.5+.5)*100;x.globalCompositeOperation="lighter";x.strokeStyle="rgba(255,201,60,.9)";x.lineWidth=3*D;const A=pr(X+116,-80,z),B=pr(X+116,80,z);x.beginPath();x.moveTo(A[0],A[1]);x.lineTo(B[0],B[1]);x.stroke();glow(X+116,0,z,90,"255,201,60",.35);x.globalCompositeOperation="source-over";tag("ПРИЁМКА",X,0,190,.35+.65*ac(1))}
+// S2 маркировка
+{const X=1000,T=2.4,ph=(t%T)/T,e0=ph<.6?0:(ph-.6)/.4,e=e0*e0*(3-2*e0),pp=Math.min(1,ph/.5);
+box(X-260,-45,0,520,90,30,NV);box(X-12,-75,0,14,14,115,NV);
+const Q=[];for(let j=-1;j<=5;j++)Q.push([j+e,j]);Q.sort((a,b)=>a[0]-b[0]);
+Q.forEach(([q,j])=>{const bx=X-26+70*(q-2);let al=1;if(q<-.5)al=cl((q+1)/.5,0,1);if(q>4.5)al=cl(1-(q-4.5),0,1);if(al<=0)return;x.globalAlpha=al;box(bx,-26,30,52,52,40,CB);
+const Lb=j<2?0:j>2?1:pp;if(Lb>0){const ly=-20;poly([pr(bx+10,ly,70),pr(bx+42,ly,70),pr(bx+42,ly+40*Lb,70),pr(bx+10,ly+40*Lb,70)],"#ffc93c");
+for(let k=0;k<4;k++)poly([pr(bx+14+k*7,ly+4,70),pr(bx+16+k*7,ly+4,70),pr(bx+16+k*7,ly+4+30*Lb,70),pr(bx+14+k*7,ly+4+30*Lb,70)],"#10153a")}x.globalAlpha=1});
+box(X-12,61,0,14,14,115,NV);box(X-12,-75,115,14,150,14,[60,66,140]);
+x.globalCompositeOperation="lighter";
+if(ph<.5&&pp>0){const A=pr(X-5,-20,72),B=pr(X-5,22,72);x.strokeStyle="rgba(255,60,60,.95)";x.lineWidth=2*D;x.beginPath();x.moveTo(A[0],A[1]);x.lineTo(B[0],B[1]);x.stroke();glow(X-5,0,80,80,"255,201,60",.5)}else glow(X-5,0,115,60,"255,201,60",.15+.2*ac(2));
+x.globalCompositeOperation="source-over";tag("МАРКИРОВКА",X,0,190,.35+.65*ac(2))}
+// S3 ячейка
+{const X=1500,rx=X-170,ry=-170,cw=85,LV=84,f=cl((p-.52)/.1,0,1),hc=2,hl=1,a3=ac(3),pu=.5+.5*Math.sin(t*4),e=f*f*(3-2*f),cellX=c=>rx+c*cw+14,mvy=lp(ry+98,ry+12,e),mvf=f<1&&mvy>ry+44;
+box(X+20,ry+90,0,70,50,12,NV);
+box(rx,ry,0,340,8,3*LV+8,[22,27,70]);
+for(let l=0;l<=3;l++){box(rx,ry,l*LV,340,50,5,[240,180,40]);
+if(l<3){for(let cc=0;cc<4;cc++){const hit=cc==hc&&l==hl;if(hit&&f<1)continue;const hsh=(cc*7+l*13+3)%5;if(hsh<3||hit)box(cellX(cc),ry+12,l*LV+5,56,34,hit?46:[40,46,40][hsh%3],hit?[255,210,120]:[CB[0]-hsh*8,CB[1]-hsh*8,CB[2]-hsh*6])}
+if(l==hl&&f<1&&!mvf)box(lp(X+27,cellX(hc),e),mvy,lp(12,hl*LV+5,e)+Math.sin(e*3.1416)*40,56,34,46,[255,210,120])}}
+for(let cc=0;cc<=4;cc++)box(rx+cc*cw-3,ry+44,0,6,6,3*LV+5,[70,78,150]);
+if(mvf)box(lp(X+27,cellX(hc),e),mvy,lp(12,hl*LV+5,e)+Math.sin(e*3.1416)*40,56,34,46,[255,210,120]);
+x.globalCompositeOperation="lighter";const x0=rx+hc*cw+3,x1=rx+(hc+1)*cw-3,z0=hl*LV+5,z1=(hl+1)*LV-2;
+poly([pr(x0,ry+50,z0),pr(x1,ry+50,z0),pr(x1,ry+50,z1),pr(x0,ry+50,z1)],`rgba(255,201,60,${(.06+.16*pu)*(.3+a3)})`,`rgba(255,201,60,${.5+.5*pu})`);
+glow(rx+hc*cw+cw/2,ry+25,hl*LV+40,95,"255,201,60",(.12+.3*pu)*(.3+a3));
+x.globalCompositeOperation="source-over";
+tag("ЯЧЕЙКА ХРАНЕНИЯ",X,ry,3*LV+75,.35+.65*a3,3*LV+75);
+tag("A-12-03",rx+hc*cw+cw/2,ry+50,(hl+1)*LV+24,.25+.75*(f>.9?a3:a3*.5),(hl+1)*LV+24)}
+// S4 упаковка
+{const X=2000,T=8,tt=t%T,mi=Math.floor(t/T)%3,e2=u=>{u=cl(u,0,1);return u*u*(3-2*u)};
+const [iw,id,ih]=[[36,28,26],[40,30,32],[58,36,34]][mi],ex=[16,8,4][mi],eh=[6,8,4][mi],px0=X-55,py0=-12,TZ=58,BC=[140,200,240];
+const cyl=(a,b,z,r,h,c)=>{const pt=pr(a,b,z+h),pb=pr(a,b,z),rx=1.2247*r*s,ry=.7071*r*s;x.fillStyle=sh(c,.8);x.beginPath();x.moveTo(pb[0]-rx,pb[1]);x.lineTo(pt[0]-rx,pt[1]);x.lineTo(pt[0]+rx,pt[1]);x.lineTo(pb[0]+rx,pb[1]);x.ellipse(pb[0],pb[1],rx,ry,0,0,Math.PI);x.fill();x.fillStyle=sh(c,1.15);x.beginPath();x.ellipse(pt[0],pt[1],rx,ry,0,0,7);x.fill();return[pt,rx,ry]};
+box(X-170,-60,0,440,120,58,[96,104,150]);
+poly([pr(X+110,-48,TZ),pr(X+270,-48,TZ),pr(X+270,48,TZ),pr(X+110,48,TZ)],"#161b55");
+x.strokeStyle="rgba(255,201,60,.35)";x.lineWidth=2;for(let a=X+120;a<270+X;a+=18){const A=pr(a,-48,TZ),B=pr(a,48,TZ);x.beginPath();x.moveTo(A[0],A[1]);x.lineTo(B[0],B[1]);x.stroke()}
+for(let i=0;i<3;i++)box(X-155,-52,TZ+i*6,60,32,6,BC);
+let r1=cyl(X-85,-36,TZ,20,46,[190,225,245]);x.fillStyle="rgba(255,255,255,.7)";for(let i=0;i<3;i++)for(let j=0;j<3;j++){const q=pr(X-97+i*12,-48+j*12,TZ+46);x.beginPath();x.ellipse(q[0],q[1],3*s,1.7*s,0,0,7);x.fill()}
+r1=cyl(X-30,-36,TZ,20,46,[238,244,255]);x.fillStyle="#2a3070";x.beginPath();x.ellipse(r1[0][0],r1[0][1],r1[1]*.35,r1[2]*.35,0,0,7);x.fill();
+if(tt>1&&tt<2.6){x.globalCompositeOperation="lighter";glow([X-125,X-85,X-30][mi],-36,TZ+25,70,"255,201,60",.35);x.globalCompositeOperation="source-over"}
+const w1=e2((tt-1)/1.6),shw=iw+ex,shd=id+ex,shh=ih+eh,hs=mi==0?lp(3,shh,w1):lp(0,shh,w1);
+const dx=tt<1?lp(-80,0,e2(tt)):tt<4.4?0:e2((tt-4.4)/2.2)*(X+215-px0),dz=tt>4.4?Math.sin(e2((tt-4.4)/2.2)*Math.PI)*10:0;
+const al=tt<.3?tt/.3:tt>6.4?cl((7.2-tt)/.8,0,1):1,z=TZ+dz,bx=px0-ex/2+dx,by=py0-ex/2,zt=z+hs;
+if(al>0.01){x.globalAlpha=al;
+if(mi>0||hs<ih)box(px0+dx,py0,z,iw,id,ih,[250,150,80]);
+if(tt>=1&&hs>.5){x.globalAlpha=al*[1,.82,.4][mi];box(bx,by,z,shw,shd,hs,[[140,200,240],[200,235,255],[235,245,255]][mi]);x.globalAlpha=al;
+if(mi==1&&w1>.9){x.fillStyle="rgba(255,255,255,.75)";for(let i=0;i<4;i++)for(let j=0;j<3;j++){const q=pr(bx+8+i*(shw-16)/3,by+7+j*(shd-14)/2,zt);x.beginPath();x.ellipse(q[0],q[1],3*s,1.7*s,0,0,7);x.fill()}}
+if(mi==2){x.strokeStyle="rgba(255,255,255,.75)";x.lineWidth=1.5;for(let zz=4;zz<hs;zz+=6){let A=pr(bx,by+shd,z+zz),B=pr(bx+shw,by+shd,z+zz),C=pr(bx+shw,by,z+zz);x.beginPath();x.moveTo(A[0],A[1]);x.lineTo(B[0],B[1]);x.lineTo(C[0],C[1]);x.stroke()}}
+if(mi<2&&tt>2.6){const f=e2((tt-2.6)/.6),yy=by+shd/2-3;poly([pr(bx,yy,zt),pr(bx+shw*f,yy,zt),pr(bx+shw*f,yy+6,zt),pr(bx,yy+6,zt)],"#ffd24a")}
+if(tt>3.2){const a=e2((tt-3.2)/1),o=pr(bx+shw/2-20,by+shd/2-13,zt);x.globalAlpha=al*a;x.save();x.transform(.866*s,.5*s,-.866*s,.5*s,o[0],o[1]);x.fillStyle="#f14635";x.fillRect(0,0,40,26);x.fillStyle="#fff";x.font="800 11px Manrope,sans-serif";x.textAlign="left";x.fillText("Kaspi",5,12);for(let k=0;k<8;k++)x.fillRect(5+k*4.2,16,2,7);x.restore();x.globalAlpha=al;
+if(a<1){x.globalCompositeOperation="lighter";glow(bx+shw/2,by+shd/2,zt,55,"255,90,70",.5*(1-a));x.globalCompositeOperation="source-over"}}}
+x.globalAlpha=1}
+const nm=["В КУРЬЕРСКИЙ ПАКЕТ","В ПУПЫРЧАТУЮ ПЛЁНКУ","В СТРЕЙЧ-ПЛЁНКУ"][mi],msg=tt<1?"ТОВАР НА УПАКОВКУ":tt<3.2?nm:tt<4.4?"КЛЕИМ НАКЛАДНУЮ KASPI":tt<7.2?"ОТПРАВЛЯЕМ В ZAMMLER":"СЛЕДУЮЩИЙ ТОВАР";
+tag(msg,X+50,-10,185,.35+.65*ac(4),185)}
+// S5 Zammler
+{const X=2500;
+box(X-170,-170,18,230,120,115,[214,220,240]);
+poly([pr(X-170,-50,18),pr(X+60,-50,18),pr(X+60,-50,40),pr(X-170,-50,40)],"#ffc93c");
+poly([pr(X-120,-50,26),pr(X-40,-50,26),pr(X-40,-50,106),pr(X-120,-50,106)],"#2a1d08");
+x.globalCompositeOperation="lighter";glow(X-80,-50,66,60,"255,190,70",.22+.1*Math.sin(t*3));x.globalCompositeOperation="source-over";
+const pt=pr(X-28,-50,52);x.save();x.transform(.866*s,.5*s,0,-s,pt[0],pt[1]);x.scale(1,-1);x.fillStyle="#10153a";x.font="800 15px Manrope,sans-serif";x.textAlign="left";x.fillText("ZAMMLER",0,0);x.restore();
+box(X+60,-168,18,60,116,70,[255,201,60]);
+poly([pr(X+120,-158,50),pr(X+120,-62,50),pr(X+120,-62,82),pr(X+120,-158,82)],"#9fd8ff");
+poly([pr(X+72,-52,50),pr(X+110,-52,50),pr(X+110,-52,82),pr(X+72,-52,82)],"#9fd8ff");
+poly([pr(X+120,-160,26),pr(X+120,-148,26),pr(X+120,-148,34),pr(X+120,-160,34)],"#fff6c0");poly([pr(X+120,-72,26),pr(X+120,-60,26),pr(X+120,-60,34),pr(X+120,-72,34)],"#fff6c0");
+[X-145,X+25,X+90].forEach(a=>wheel(a,-50,16,16));
+box(X-115,-50,0,70,190,22,NV);
+const bs=[0,1,2].map(i=>95-((t*.1+i/3)%1)*145).sort((a,b)=>a-b);
+bs.forEach(by=>{if(by<-46)return;x.globalAlpha=cl((by+46)/36,0,1);box(X-103,by,22,46,46,38,CB);x.globalAlpha=1});
+tag("ОТГРУЗКА В ZAMMLER",X-50,-110,175,.35+.65*ac(5),175)}
+// atmosphere
+x.globalCompositeOperation="lighter";x.fillStyle="rgba(255,235,190,.35)";dust.forEach(d=>{d.x=(d.x-.0003*(.4+d.z)+1)%1;d.y=(d.y-.0005*d.z+1)%1;x.fillRect(d.x*W,d.y*H,(1+d.z*2)*D,(1+d.z*2)*D)});x.globalCompositeOperation="source-over";
+// UI
+tx.forEach((el,i)=>el.classList.toggle("on",Math.abs(p-i/5)<.1));
+$("hn").style.opacity=p<.03?1:0;$("pg").style.width=p*100+"%";
+const si=Math.round(p*5);$("stg").textContent=(LG==="kk"?STK:ST)[si][1];$("tc").textContent="00:"+String(Math.round(p*50)).padStart(2,"0");
+requestAnimationFrame(frame)}
+requestAnimationFrame(frame);
+
+const LINKS={cabinet:"https://353ff.kz/",ios:"https://apps.apple.com/kz",android:"https://play.google.com/store"};
+document.querySelectorAll("[data-link]").forEach(a=>{a.href=LINKS[a.dataset.link];a.target="_blank";a.rel="noopener"});
+document.querySelectorAll("[data-map]").forEach(a=>a.href="https://www.google.com/maps/search/?api=1&query="+encodeURIComponent(a.dataset.map));
+const fmt=n=>n.toLocaleString("ru-RU")+" ₸",KB={"15x25":59,"17x30":64,"30x42":84,"38x52":109,"45x60":159,"60x80":199};
+const TAR={"Выгрузка":[["Коробка","179 ₸"],["Мешок","349 ₸"],["Деревянный ящик","449 ₸"],["Палет","1 499 ₸"],"Цена за место, а не за товар: в коробке может быть 150–200 штук."],"Маркировка":[["Маркировка","39 ₸"],"Накладная при поступлении заказа включена."],"Zammler":[["0–29 см","59 ₸"],["30–59 см","99 ₸"],["60–99 см","149 ₸"],["100–149 см","199 ₸"],["150+ см","299 ₸"],"Отгрузка в Zammler, цена за заказ."],"Упаковка":[["Курьерский пакет 15×25","59 ₸"],["Курьерский пакет 17×30","64 ₸"],["Курьерский пакет 30×42","84 ₸"],["Курьерский пакет 38×52","109 ₸"],["Курьерский пакет 45×60","159 ₸"],["Курьерский пакет 60×80","199 ₸"],["Пупырчатая / стрейч-плёнка","7 ₸ × сумма сторон"],"Один пакет на заказ."],"Доп. услуги":[["Доп. услуга (1 наклейка)","149 ₸"],["Экспресс за заказ","149 ₸"],["Самовывоз / Моя доставка","249 ₸"],["Возврат за заявку","349 ₸"],["Отмена при доставке и до","249 ₸"]],"Хранение":[["За 1 м³ в день","399 ₸"],"Оплачивается фактический объём на конец дня (до 17:00). Платно для всех товаров. Коробка 50×40×30 см — около 24 ₸ в день."]};
+const KTAB={"Выгрузка":"Түсіру","Маркировка":"Таңбалау","Zammler":"Zammler","Упаковка":"Орау","Доп. услуги":"Қосымша қызметтер","Хранение":"Сақтау"};
+const KTAR={"Выгрузка":[["Қорап","179 ₸"],["Қап","349 ₸"],["Ағаш жәшік","449 ₸"],["Паллет","1 499 ₸"],"Баға тауарға емес, орынға: қорапта 150–200 дана болуы мүмкін."],"Маркировка":[["Таңбалау","39 ₸"],"Тапсырыс түскен кездегі жүкқұжат қосылған."],"Zammler":[["0–29 см","59 ₸"],["30–59 см","99 ₸"],["60–99 см","149 ₸"],["100–149 см","199 ₸"],["150+ см","299 ₸"],"Zammler-ге жөнелту, баға тапсырыс үшін."],"Упаковка":[["Курьерлік пакет 15×25","59 ₸"],["Курьерлік пакет 17×30","64 ₸"],["Курьерлік пакет 30×42","84 ₸"],["Курьерлік пакет 38×52","109 ₸"],["Курьерлік пакет 45×60","159 ₸"],["Курьерлік пакет 60×80","199 ₸"],["Көпіршікті / стрейч-пленка","7 ₸ × қабырғалар қосындысы"],"Тапсырысқа бір пакет."],"Доп. услуги":[["Қосымша қызмет (1 жапсырма)","149 ₸"],["Тапсырыс үшін экспресс","149 ₸"],["Өзі алып кету / Менің жеткізуім","249 ₸"],["Өтінім үшін қайтару","349 ₸"],["Жеткізу кезінде және алдында бас тарту","249 ₸"]],"Хранение":[["1 м³ үшін күніне","399 ₸"],"Күн соңындағы (17:00-ге дейін) нақты көлем төленеді. Барлық тауарға ақылы. 50×40×30 см қорап — күніне шамамен 24 ₸."]};
+let CUR="Выгрузка";
+function tabF(k){CUR=k;document.querySelectorAll(".tab").forEach(b=>b.classList.toggle("on",b.dataset.k===k));const a=(LG==="kk"?KTAR:TAR)[k],n=typeof a[a.length-1]==="string"?a[a.length-1]:"";$("tp").innerHTML=a.filter(Array.isArray).map(r=>`<div class="row"><span>${r[0]}</span><b>${r[1]}</b></div>`).join("")+(n?`<div class="tn">${n}</div>`:"")}
+function tabsF(){$("tabs").innerHTML=Object.keys(TAR).map(k=>`<button class="tab" data-k="${k}">${LG==="kk"?KTAB[k]:k}</button>`).join("");tabF(CUR)}
+$("tabs").onclick=e=>{if(e.target.dataset.k)tabF(e.target.dataset.k)};tabsF();
+const BN=Object.keys(KB),MODE={m:"bag"};
+const num=(id,mn,mx)=>cl(Math.round(+$(id).value)||mn,mn,mx);
+const PVP={pk:"30x42",l:25,w:15,h:10};let VW={yaw:35,pitch:28};
+const PRE={top:{yaw:20,pitch:90},side:{yaw:25,pitch:0},iso:{yaw:35,pitch:28}};
+function box3(sx,sy,sz){const x0=-sx/2,x1=sx/2,y0=-sy/2,y1=sy/2,z0=-sz/2,z1=sz/2;return[
+{n:[0,0,1],v:[[x0,y0,z1],[x1,y0,z1],[x1,y1,z1],[x0,y1,z1]]},{n:[0,0,-1],v:[[x0,y0,z0],[x0,y1,z0],[x1,y1,z0],[x1,y0,z0]]},
+{n:[0,-1,0],t:"f",v:[[x0,y0,z0],[x1,y0,z0],[x1,y0,z1],[x0,y0,z1]]},{n:[0,1,0],v:[[x0,y1,z0],[x0,y1,z1],[x1,y1,z1],[x1,y1,z0]]},
+{n:[-1,0,0],v:[[x0,y0,z0],[x0,y0,z1],[x0,y1,z1],[x0,y1,z0]]},{n:[1,0,0],v:[[x1,y0,z0],[x1,y1,z0],[x1,y1,z1],[x1,y0,z1]]}]}
+function drawPv(){
+const{pk,l,w,h}=PVP,film=pk==="bubble"||pk==="stretch",dd=[l,w,h].sort((a,b)=>b-a);
+const th=VW.yaw*Math.PI/180,ph=VW.pitch*Math.PI/180,ct=Math.cos(th),st=Math.sin(th),cp=Math.cos(ph),sp=Math.sin(ph);
+const rot=(x,y,z)=>{const x1=x*ct-y*st,y1=x*st+y*ct;return[x1,z*cp+y1*sp,-y1*cp+z*sp]};
+let inner,outer,bag=null;
+if(film){inner=[l,w,h];outer=[l+4,w+4,h+4]}else{const[bw,bh]=pk.split("x").map(Number);bag=[bw,bh];inner=[dd[1],dd[2],dd[0]];outer=[bw,dd[2]+1.5,bh]}
+const R=Math.max(...[inner,outer].map(b=>Math.hypot(...b)/2)),k=92/R,P=q=>[150+q[0]*k,105-q[1]*k];
+const F=[];
+[[inner,0],[outer,1]].forEach(([b,kind])=>box3(...b).forEach(f=>{const vs=f.v.map(p=>rot(...p)),c=vs.reduce((a,p)=>a+p[2],0)/4,n=rot(...f.n);F.push({vs,c,n,kind,t:f.t,dim:b})}));
+F.sort((a,b)=>a.c-b.c);
+const sh=(c,b,a)=>`rgba(${c.map(v=>Math.min(255,v*b|0))},${a})`;
+let o=`<svg viewBox="0 0 300 210" role="img" aria-label="${bag?"Курьерский пакет":"Плёнка"}"><defs><pattern id="bb" width="9" height="9" patternUnits="userSpaceOnUse"><circle cx="4.5" cy="4.5" r="3.4" fill="rgba(255,255,255,.18)" stroke="rgba(255,255,255,.55)" stroke-width="1"/></pattern></defs>`;
+F.forEach(f=>{const[nx,nu,nd]=f.n;if(f.kind==0&&nd<=0)return;
+const b=.5+.55*Math.max(0,-.35*nx+.6*nu+.72*nd),pts=f.vs.map(P).map(p=>p[0].toFixed(1)+","+p[1].toFixed(1)).join(" ");
+if(f.kind==0)o+=`<polygon points="${pts}" fill="${sh([214,164,100],b,1)}" stroke="rgba(0,0,0,.3)" stroke-width="1" stroke-linejoin="round"/>`;
+else{const bub=pk==="bubble";o+=`<polygon points="${pts}" fill="${bag?sh([226,234,255],b,.42):bub?sh([210,230,255],b,.28):sh([200,228,255],b,.24)}" stroke="rgba(255,255,255,.65)" stroke-width="1" stroke-linejoin="round"/>`;
+if(bub)o+=`<polygon points="${pts}" fill="url(#bb)"/>`;
+if(bag&&f.t==="f"&&nd>0){const[bw,ty,bh]=f.dim,y=-ty/2-.1,x0=-bw*.38,x1=x0+Math.min(bw*.55,24),z0=bh*.16,z1=z0+Math.min(bh*.15,12);
+o+=`<polygon points="${[[x0,y,z0],[x1,y,z0],[x1,y,z1],[x0,y,z1]].map(p=>P(rot(...p)).map(v=>v.toFixed(1)).join(",")).join(" ")}" fill="#f14635"/>`}}});
+return o+"</svg>"}
+function setV(){document.querySelectorAll("#kvw button").forEach(b=>{const p=PRE[b.dataset.v];b.classList.toggle("on",Math.abs(p.yaw-VW.yaw)<1&&Math.abs(p.pitch-VW.pitch)<1)})}
+(()=>{const el=$("kpv");let d=null;
+el.addEventListener("pointerdown",e=>{d=[e.clientX,e.clientY,VW.yaw,VW.pitch];try{el.setPointerCapture(e.pointerId)}catch(x){}});
+el.addEventListener("pointermove",e=>{if(!d)return;VW={yaw:d[2]+(e.clientX-d[0])*.6,pitch:e.pointerType==="mouse"?cl(d[3]+(e.clientY-d[1])*.4,0,90):VW.pitch};setV();$("kpv").innerHTML=drawPv()});
+["pointerup","pointercancel"].forEach(t=>el.addEventListener(t,()=>{d=null}));
+$("kvw").onclick=e=>{const v=e.target.dataset.v;if(!v)return;VW={...PRE[v]};setV();$("kpv").innerHTML=drawPv()}})();
+function bagsF(l,w,h){const d=[l,w,h].sort((a,b)=>b-a);
+$("kbags").innerHTML=BN.map(n=>{const[bw,bh]=n.split("x").map(Number),ok=d[0]<=bh-4&&d[1]+d[2]<=bw;return`<button type="button" class="bg${n===$("kp").value?" on":""}${ok?"":" no"}" data-k="${n}">${bw}×${bh}<span>${KB[n]} ₸</span></button>`}).join("")}
+function calcF(src){
+const l=num("knl",1,300),w=num("knw",1,300),h=num("knh",1,300),q=Math.max(1,+$("kq").value||1),d=Math.max(0,+$("kd").value||0);
+const pk=$("kp").value,film=MODE.m!=="bag",sm=l+w+h,mx=Math.max(l,w,h),pc=film?7*sm:KB[pk];
+$("kl").value=l;$("kw").value=w;$("kh").value=h;
+const zm=mx<30?59:mx<60?99:mx<100?149:mx<150?199:299,tot=39+pc+zm,st=Math.round(399*(l*w*h/1e6)*d);
+const dd=[l,w,h].sort((a,b)=>b-a),[bw,bh]=film?[0,0]:pk.split("x").map(Number),fits=!film&&dd[0]<=bh-4&&dd[1]+dd[2]<=bw;
+const pn=film?(MODE.m==="bubble"?_("Пупырчатая плёнка","Көпіршікті пленка"):_("Стрейч-плёнка","Стрейч-пленка")):_("Курьерский пакет ","Курьерлік пакет ")+bw+"×"+bh;
+$("kbags").hidden=film;if(!film)bagsF(l,w,h);
+const fn=$("kfn");fn.className="fn"+(film?"":fits?" ok":" bad");
+const dm=l+"×"+w+"×"+h+" см";fn.textContent=film?_("7 ₸ × сумма сторон (","7 ₸ × қабырғалар қосындысы (")+sm+" см) = "+fmt(pc):fits?_("Товар "+dm+", скорее всего, влезет","Тауар "+dm+", көбіне сыяды"):_("Товар "+dm+" может не влезть, выберите размер больше","Тауар "+dm+" сыймауы мүмкін, үлкенірек өлшем таңдаңыз");
+Object.assign(PVP,{pk:film?MODE.m:pk,l,w,h});$("kpv").innerHTML=drawPv();
+$("kpc").textContent=film?pn+_(" вокруг товара "," тауардың айналасында ")+l+"×"+w+"×"+h+" см":pn+" · "+fmt(pc);
+$("kres").innerHTML=`<div class="r"><span>${_("Маркировка","Таңбалау")}</span><b>${fmt(39)}</b></div><div class="r"><span>${pn}</span><b>${fmt(pc)}</b></div><div class="r"><span>${_("Отгрузка в Zammler (сторона "+mx+" см)","Zammler-ге жөнелту (қабырға "+mx+" см)")}</span><b>${fmt(zm)}</b></div><div class="r"><span>${_("Хранение "+d+" дн. (отдельно)","Сақтау "+d+" күн (бөлек)")}</span><b>${fmt(st)}</b></div>`;
+$("kt1").textContent=fmt(tot);$("kt2").textContent=_("Партия "+q.toLocaleString("ru-RU")+" шт: "+fmt(tot*q)+" + хранение "+fmt(st*q),"Топтама "+q.toLocaleString("ru-RU")+" дана: "+fmt(tot*q)+" + сақтау "+fmt(st*q))}
+[["kl","knl"],["kw","knw"],["kh","knh"]].forEach(([r,n])=>{$(r).addEventListener("input",()=>{$(n).value=$(r).value;calcF()});$(n).addEventListener("input",()=>{const v=+$(n).value;if(v>=1){$(r).value=Math.min(v,+$(r).max);calcF()}});$(n).addEventListener("blur",()=>{$(n).value=num(n,1,300);calcF()})});
+["kq","kd"].forEach(i=>$(i).addEventListener("input",()=>calcF()));
+$("kmode").onclick=e=>{const m=e.target.dataset.m;if(!m)return;MODE.m=m;document.querySelectorAll("#kmode button").forEach(b=>b.classList.toggle("on",b.dataset.m===m));calcF()};
+$("kbags").onclick=e=>{const b=e.target.closest("[data-k]");if(!b)return;$("kp").value=b.dataset.k;calcF()};
+function setLang(l){LG=l;try{localStorage.setItem("lg",l)}catch(e){}document.documentElement.lang=l;buildTx();tabsF();calcF();applyStatic();document.title=_("Fulfillment 353 — приёмка, ячейка, упаковка, отгрузка в Zammler","Fulfillment 353 — қабылдау, ұяшық, орау, Zammler-ге жөнелту");$("lng").textContent=_("ҚАЗ","РУС")}
+function setTheme(t){document.documentElement.dataset.theme=t;try{localStorage.setItem("th",t)}catch(e){}document.querySelectorAll("#thm button").forEach(b=>b.classList.toggle("on",b.dataset.t===t))}
+$("lng").onclick=()=>setLang(LG==="kk"?"ru":"kk");$("thm").onclick=e=>{const t=e.target.dataset.t;if(t)setTheme(t)};
+setTheme(document.documentElement.dataset.theme||"dark");setLang(LG);
+</script>
+</body>
+</html>
